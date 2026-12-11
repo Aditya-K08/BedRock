@@ -70,7 +70,7 @@ func dynamicSub(w http.ResponseWriter, r *http.Request) {
 	}
 
 	response := CalciRes{
-		Operation: "Addition",
+		Operation: "Subtraction",
 		A:         a,
 		B:         b,
 		Result:    a - b,
@@ -88,7 +88,7 @@ func dynamicMul(w http.ResponseWriter, r *http.Request) {
 	}
 
 	response := CalciRes{
-		Operation: "Addition",
+		Operation: "Multiply",
 		A:         a,
 		B:         b,
 		Result:    a * b,
@@ -110,7 +110,7 @@ func dynamicDiv(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	response := CalciRes{
-		Operation: "Addition",
+		Operation: "Divide",
 		A:         a,
 		B:         b,
 		Result:    a / b,
@@ -123,6 +123,9 @@ func main() {
 
 	fmt.Println("Backend")
 	http.HandleFunc("/add", dynamicAdd)
+	http.HandleFunc("/sub", dynamicSub)
+	http.HandleFunc("/mul", dynamicMul)
+	http.HandleFunc("/div", dynamicDiv)
 
 	log.Fatal(http.ListenAndServe(":8000", nil))
 }
