@@ -95,17 +95,20 @@ func createJobHandler(w http.ResponseWriter, r *http.Request) {
 func getJobHandler(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
 
-	convId, err := strconv.Atoi(id)
-	if err != nil {
+	convID, err := strconv.Atoi(id)
+
+	if err != nil || convID <= 0 {
 		sendJson(w, http.StatusBadRequest, map[string]string{
-			"message": "Invalid JSON request",
+			"message": "Invalid job ID",
 		})
 		return
 	}
 
 	mu.Lock()
 
-	requestJob, exists := jobs[convId]
+	requestJob, exists := jobs[convID]
+
+	mu.Unlock()
 
 	if !exists {
 		sendJson(w, http.StatusNotFound, map[string]string{
@@ -114,11 +117,8 @@ func getJobHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	mu.Unlock()
 	sendJson(w, http.StatusOK, requestJob)
-
 }
-
 func getAllJobs(w http.ResponseWriter, r *http.Request) {
 
 	mu.Lock()
